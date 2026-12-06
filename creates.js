@@ -199,7 +199,9 @@ const sendOtp = {
     perform: async (z, bundle) => {
       const { to, name, length, expires, useLetter } = bundle.inputData;
       const chatId = bundle.authData.instance_type === 'sms' ? String(to).trim() : toChatId(to);
-      const body = await post(z, bundle, 'otp', 'request-code', compact({ chatId, name, length, expires, useLetter: toBool(useLetter) }));
+      // The API requires useNumber and allCapital even though the docs list defaults for them.
+      const options = { useLetter: toBool(useLetter) ?? false, useNumber: true, allCapital: false };
+      const body = await post(z, bundle, 'otp', 'request-code', compact({ chatId, name, length, expires, ...options }));
       return body.data ?? body;
     },
     sample: {

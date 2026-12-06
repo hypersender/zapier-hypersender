@@ -49,7 +49,9 @@ Connect two accounts: a WhatsApp instance and an SMS instance (each connection i
 
 Each REST-hook trigger creates a webhook on the instance (named `Zapier: <zap name>`) when the Zap turns on and deletes it when the Zap turns off. Webhooks count toward the plan's webhook limit, so the test plan needs room for two.
 
-## 5. Invite testers (optional, before review)
+## 5. Invite at least 2 more users (required)
+
+Zapier's server check S001 blocks submission until **at least 3 different Zapier users have a live Zap** using Hypersender. You count as one. Invite two more people (teammates or friendly customers), and have each connect an instance and turn on any Zap that uses Hypersender.
 
 ```bash
 npm run zapier -- users:add someone@example.com 1.0.0
@@ -63,7 +65,9 @@ Before you click **Submit for Review** in the Platform UI, check Zapier's requir
 
 - [ ] **Test account:** a non-expiring Hypersender account for **integration-testing@zapier.com**, with a WhatsApp instance and an SMS instance they can use. Put its details in the submission form.
 - [ ] **Admin with a matching domain:** at least one admin team member with an @hypersender.com email.
-- [ ] **Live test Zaps:** step 4 done, every Zap on, every step with a successful run.
+- [ ] **Live test Zaps:** step 4 done, every Zap on, every step with a successful run (editor tests don't count; each action needs a real task).
+- [ ] **3 users with live Zaps** (check S001, see step 5).
+- [ ] `npm run validate` shows 0 publishing tasks.
 - [ ] **Logo:** transparent PNG, at least 512×512 (`assets/logo-512.png`).
 - [ ] **Name:** "Hypersender", exactly as branded. No "app" or "integration" suffix, no ".com".
 - [ ] **Short description:** under 140 characters, starts with "Hypersender is a…", no links, no mention of Zapier or other apps (copy below).

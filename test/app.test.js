@@ -82,7 +82,7 @@ test('send SMS surfaces API validation errors', async () => {
 
 test('send OTP returns the code data', async () => {
   nock(API)
-    .post(`/api/otp/v2/${ID}/request-code`, { chatId: '201234567890@c.us', length: 4, useLetter: false })
+    .post(`/api/otp/v2/${ID}/request-code`, { chatId: '201234567890@c.us', length: 4, useLetter: false, useNumber: true, allCapital: false })
     .reply(201, { success: true, data: { uuid: 'o-1', code: '1234' } });
   const result = await appTester(App.creates.send_otp.operation.perform, {
     authData: wa,
