@@ -135,3 +135,12 @@ test('SMS trigger passes received messages and lists recent ones', async () => {
     .reply(200, { data: [{ id: 's-2', phone: {} }] });
   assert.deepEqual(await appTester(op.performList, { authData: sms }), [{ id: 's-2' }]);
 });
+
+test('SMS timestamps get the phone time zone', () => {
+  const { toIso } = require('../lib');
+  assert.equal(toIso('2026-11-19 10:05:12', 'UTC'), '2026-11-19T10:05:12+00:00');
+  assert.equal(toIso('2026-07-01 09:00:00', 'Africa/Cairo'), '2026-07-01T09:00:00+03:00');
+  assert.equal(toIso('2026-01-15 09:00:00', 'America/New_York'), '2026-01-15T09:00:00-05:00');
+  assert.equal(toIso('2026-11-19T10:05:12+00:00', 'UTC'), '2026-11-19T10:05:12+00:00');
+  assert.equal(toIso(null), null);
+});

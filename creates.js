@@ -1,4 +1,4 @@
-const { DOCS, apiUrl, requireInstanceType, toChatId, compact, toBool, chatIdField } = require('./lib');
+const { DOCS, apiUrl, requireInstanceType, toChatId, compact, toBool, cleanSms, chatIdField } = require('./lib');
 
 const INSTANCE = '9f8b7c6d-1111-4a2b-8c3d-4e5f6a7b8c9d';
 const QUEUED_SAMPLE = {
@@ -114,7 +114,7 @@ const SMS_SAMPLE = {
   max_send_attempts: 3,
   message_expiration_seconds: 600,
   timezone: 'UTC',
-  created_at: '2026-11-19 10:00:00',
+  created_at: '2026-11-19T10:00:00+00:00',
 };
 
 const sendSms = {
@@ -154,9 +154,7 @@ const sendSms = {
       requireInstanceType(z, bundle, 'sms');
       const { to, content, schedule_send_at, dedupe_key } = bundle.inputData;
       const body = await post(z, bundle, 'sms', 'send-message', compact({ to, content, schedule_send_at, request_id: dedupe_key }));
-      // The phone object is noise in a Zap; keep the message itself.
-      const { phone, ...message } = body.data ?? body;
-      return message;
+      return cleanSms(body.data ?? body);
     },
     sample: SMS_SAMPLE,
     outputFields: [
