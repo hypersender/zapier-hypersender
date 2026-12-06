@@ -1,0 +1,24 @@
+{
+  "name": "zapier-hypersender",
+  "version": "1.0.0",
+  "description": "Hypersender is a WhatsApp and SMS API that sends messages from your own WhatsApp number and Android phone, with OTP codes and webhooks.",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "author": "Hypersender <info@hypersender.com>",
+  "scripts": {
+    "test": "NODE_ENV=testing node --test",
+    "zapier": "npx -y -p zapier-platform-cli@19.3.0 zapier-platform",
+    "validate": "npm run zapier -- validate"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.3.0"
+  },
+  "devDependencies": {
+    "nock": "^14.0.0"
+  },
+  "homepage": "https://hypersender.com"
+}
