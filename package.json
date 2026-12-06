@@ -20,5 +20,9 @@
   "devDependencies": {
     "nock": "^14.0.0"
   },
-  "homepage": "https://hypersender.com"
+  "homepage": "https://hypersender.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hypersender/zapier-hypersender"
+  }
 }
