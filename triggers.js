@@ -37,6 +37,7 @@ const toWhatsAppMessage = (body) => {
   const { _data, ...rest } = payload;
   return {
     ...rest,
+    body: payload.body ?? '', // media and voice messages can arrive without a body
     chat_id: payload.from,
     phone_number: String(payload.from ?? '').split('@')[0],
     sender_name: _data?.pushName ?? '',

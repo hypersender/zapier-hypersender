@@ -119,6 +119,10 @@ test('WhatsApp trigger flattens incoming messages and skips your own', async () 
     { id: 'w-1', phone: '201234567890', name: 'Mona', group: false, raw: false },
   );
   assert.deepEqual(await appTester(perform, { authData: wa, cleanedRequest: hook(true) }), []);
+  const media = hook(false);
+  delete media.data.payload.body;
+  const [voice] = await appTester(perform, { authData: wa, cleanedRequest: media });
+  assert.equal(voice.body, '');
 });
 
 test('SMS trigger passes received messages and lists recent ones', async () => {
