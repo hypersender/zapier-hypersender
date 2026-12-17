@@ -8,14 +8,14 @@
   "author": "Hypersender <info@hypersender.com>",
   "scripts": {
     "test": "NODE_ENV=testing node --test",
-    "zapier": "npx -y -p zapier-platform-cli@19.3.0 zapier-platform",
+    "zapier": "npx -y -p zapier-platform-cli@19.4.0 zapier-platform",
     "validate": "npm run zapier -- validate"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
-    "zapier-platform-core": "19.3.0"
+    "zapier-platform-core": "19.4.0"
   },
   "devDependencies": {
     "nock": "^14.0.0"

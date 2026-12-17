@@ -2,7 +2,7 @@
 
 The code is done: `npm test` and `npm run validate` pass with 0 errors and 0 publishing tasks. What's left needs a person with a Zapier account.
 
-Run every command from this folder. `npm run zapier -- <command>` runs the Zapier CLI (`zapier-platform-cli` 19.3.0, pinned). It is kept out of `node_modules` on purpose: with it installed locally, `build` and `push` fail on macOS with "EMFILE: too many open files".
+Run every command from this folder. `npm run zapier -- <command>` runs the Zapier CLI (`zapier-platform-cli` 19.4.0, pinned). It is kept out of `node_modules` on purpose: with it installed locally, `build` and `push` fail on macOS with "EMFILE: too many open files".
 
 ## 1. Create the Zapier developer account
 
